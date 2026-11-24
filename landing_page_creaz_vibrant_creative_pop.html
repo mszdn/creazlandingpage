@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreaZ — Creative Gen-Z Agency | Fotografi & Digital Marketing UNNES</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#1F1722',
+                        darkcard: '#2A1E2E',
+                        darkborder: 'rgba(249, 168, 212, 0.16)',
+                        limeaccent: '#BE185D',
+                        limelight: '#9D174D',
+                        indigopurple: '#C2410C',
+                        indigolight: '#FDBA74'
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #FFF7FA;
+            color: #241B2A;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .glass-card {
+            background: rgba(42, 30, 46, 0.76);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(249, 168, 212, 0.16);
+        }
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-5px);
+            border-color: rgba(236, 72, 153, 0.48);
+            box-shadow: 0 10px 30px -10px rgba(236, 72, 153, 0.17);
+        }
+        .text-gradient-lime {
+            background: linear-gradient(135deg, #EC4899 0%, #F97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-purple {
+            background: linear-gradient(135deg, #F9A8D4 0%, #FDBA74 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glow-lime {
+            box-shadow: 0 0 25px rgba(236, 72, 153, 0.20);
+        }
+        .glow-purple {
+            box-shadow: 0 0 25px rgba(249, 115, 22, 0.20);
+        }
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1F1722;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4B3545;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #EC4899;
+        }
+
+        /* CREAZ VIBRANT CREATIVE POP: color-only section theme overrides. */
+        :root {
+            --creaz-plum: #1F1722;
+            --creaz-plum-card: #2A1E2E;
+            --creaz-pink: #BE185D;
+            --creaz-orange: #C2410C;
+            --creaz-soft-pink: #FFF7FA;
+            --creaz-warm-white: #FFFDF8;
+            --creaz-soft-peach: #FFF1EB;
+            --creaz-text: #241B2A;
+            --creaz-muted: #655B67;
+        }
+        /* Dark visual anchors: navbar, hero, portfolio and footer. */
+        #navbar, body > section:first-of-type, #portofolio, footer {
+            background-color: #1F1722 !important;
+            color: #FFFFFF !important;
+        }
+        #navbar { border-color: rgba(249,168,212,.16) !important; }
+        body > section:first-of-type .text-gray-400,
+        #portofolio .text-gray-400, #portofolio .text-gray-300,
+        footer .text-gray-400, footer .text-gray-500,
+        #navbar .text-gray-300, #navbar .text-gray-400 {
+            color: #D8CFE0 !important;
+        }
+        body > section:first-of-type .text-limeaccent,
+        #portofolio .text-limeaccent, #navbar .text-limeaccent,
+        footer .text-limeaccent { color: #F9A8D4 !important; }
+        body > section:first-of-type .text-indigolight,
+        #portofolio .text-indigolight { color: #FDBA74 !important; }
+        #portofolio .glass-card, #navbar .glass-card, footer .glass-card,
+        #portfolio-modal .glass-card, #order-modal .glass-card {
+            background: rgba(42,30,46,.88) !important;
+            border-color: rgba(249,168,212,.19) !important;
+        }
+        /* Bright editorial sections: only color properties change. */
+        #tentang { background-color: #FFF7FA !important; }
+        #layanan { background-color: #FFFDF8 !important; }
+        #alur-kerja { background-color: #FFF7FA !important; }
+        #tim { background-color: #FFF1EB !important; }
+        #pemesanan { background-color: #FFFDF8 !important; }
+        section:has(#faq-accordion) { background-color: #FFF7FA !important; }
+        :is(#tentang,#layanan,#alur-kerja,#tim,#pemesanan,section:has(#faq-accordion)) {
+            color: #241B2A !important;
+            border-color: #F2D6DF !important;
+        }
+        :is(#tentang,#layanan,#alur-kerja,#tim,#pemesanan,section:has(#faq-accordion)) .glass-card {
+            background: rgba(255,253,251,.96) !important;
+            border-color: #EED9DF !important;
+        }
+        :is(#tentang,#layanan,#alur-kerja,#tim,#pemesanan,section:has(#faq-accordion)) :is(.text-white,.text-gray-200) {
+            color: #241B2A !important;
+        }
+        :is(#tentang,#layanan,#alur-kerja,#tim,#pemesanan,section:has(#faq-accordion)) :is(.text-gray-300,.text-gray-400,.text-gray-500) {
+            color: #655B67 !important;
+        }
+        :is(#tentang,#layanan,#alur-kerja,#tim,#pemesanan,section:has(#faq-accordion)) .text-limeaccent {
+            color: #BE185D !important;
+        }
+        :is(#tentang,#layanan,#alur-kerja,#tim,#pemesanan,section:has(#faq-accordion)) .text-indigolight {
+            color: #B45309 !important;
+        }
+        :is(#tentang,#layanan,#alur-kerja,#tim,#pemesanan,section:has(#faq-accordion)) .text-emerald-400,
+        :is(#tentang,#layanan,#alur-kerja,#tim,#pemesanan,section:has(#faq-accordion)) .text-purple-400 {
+            color: #C2410C !important;
+        }
+        :is(#tentang,#layanan,#alur-kerja,#tim,#pemesanan,section:has(#faq-accordion)) .border-white\/10,
+        :is(#tentang,#layanan,#alur-kerja,#tim,#pemesanan,section:has(#faq-accordion)) .border-white\/5 {
+            border-color: #EED9DF !important;
+        }
+        /* Accented UI elements: preserve white text on saturated fills. */
+        :is(.bg-limeaccent,.bg-indigopurple,.bg-emerald-500,.bg-purple-500,.bg-emerald-400) {
+            color: #FFFFFF !important;
+        }
+        .pricing-card .bg-limeaccent, .pricing-card .bg-indigopurple,
+        .pricing-card .bg-gradient-to-r, .pricing-card .bg-gradient-to-b {
+            color: #FFFFFF !important;
+        }
+        #pricing-filter .pricing-btn.active,
+        #portfolio-filter .port-btn.active {
+            background-color: #BE185D !important;
+            color: #FFFFFF !important;
+            border-color: #BE185D !important;
+        }
+        #pricing-filter .pricing-btn:not(.active),
+        #portfolio-filter .port-btn:not(.active) {
+            background-color: #FFF9F8 !important;
+            color: #241B2A !important;
+            border-color: #EED9DF !important;
+        }
+        #portfolio-filter .port-btn:not(.active) {
+            background-color: #352635 !important;
+            color: #F5E7EE !important;
+            border-color: #6B4A63 !important;
+        }
+        #pricing-filter .pricing-btn:not(.active):hover,
+        #portfolio-filter .port-btn:not(.active):hover {
+            border-color: #EC4899 !important;
+            color: #BE185D !important;
+        }
+        #portfolio-filter .port-btn:not(.active):hover { color: #F9A8D4 !important; }
+        /* Price cards and custom badges: soften the accent backgrounds. */
+        #layanan .pricing-card { background: #FFFDFB !important; border-color: #EED9DF !important; }
+        #layanan .pricing-card.glow-lime { border-color: #EC4899 !important; }
+        #layanan .pricing-card.glow-purple { border-color: #F97316 !important; }
+        #layanan .pricing-card .text-white { color: #241B2A !important; }
+        #layanan .pricing-card button, #layanan .pricing-card .bg-gradient-to-r { color: #FFFFFF !important; }
+        #layanan .pricing-card button { background-color: #BE185D !important; border-color: #BE185D !important; }
+        #layanan .pricing-card button:hover { background-color: #9D174D !important; color: #FFFFFF !important; }
+        #layanan .pricing-card:nth-child(4) button { background-color: #C2410C !important; }
+        #layanan .pricing-card:nth-child(4) button:hover { background-color: #9A3412 !important; }
+        #layanan .pricing-card .bg-gradient-to-r { background-image: linear-gradient(90deg,#EC4899,#F97316) !important; }
+        /* Form: clear neutral fields, accessible accent on focus. */
+        #pemesanan #order-form :is(input,select,textarea) {
+            background-color: #FFF9F8 !important;
+            color: #241B2A !important;
+            border-color: #E8CBD5 !important;
+        }
+        #pemesanan #order-form :is(input,select,textarea)::placeholder { color: #776B75 !important; }
+        #pemesanan #order-form :is(input,select,textarea):focus { border-color: #BE185D !important; }
+        #pemesanan #order-form button[type=submit] { background-color: #C2410C !important; color: #FFFFFF !important; }
+        #pemesanan #order-form button[type=submit]:hover { background-color: #9A3412 !important; }
+        #pemesanan #price-display-box { background-color: #FFF1EB !important; border-color: #FDBA74 !important; }
+        /* Both modals remain dark, including their descriptions and buttons. */
+        #portfolio-modal, #order-modal { background-color: rgba(31,23,34,.88) !important; }
+        #portfolio-modal .bg-darkcard, #order-modal .bg-darkbg\/90 { background-color: #2A1E2E !important; }
+        #portfolio-modal .text-gray-300, #order-modal .text-gray-300,
+        #order-modal .text-gray-400 { color: #D8CFE0 !important; }
+        #portfolio-modal .bg-limeaccent, #order-modal .bg-limeaccent { background-color: #BE185D !important; color: #FFFFFF !important; }
+        #order-modal #modal-summary-box { background-color: #211821 !important; border-color: #65475F !important; }
+        #order-modal #modal-summary-box .text-limeaccent { color: #F9A8D4 !important; }
+        /* CTA text, links, borders, gradients and hover colors across dark areas. */
+        #navbar a.bg-limeaccent, body > section:first-of-type a.bg-limeaccent,
+        #portfolio-modal a.bg-limeaccent, #order-modal button.bg-limeaccent {
+            background-color: #C2410C !important;
+            color: #FFFFFF !important;
+        }
+        #navbar a.bg-limeaccent:hover, body > section:first-of-type a.bg-limeaccent:hover,
+        #portfolio-modal a.bg-limeaccent:hover, #order-modal button.bg-limeaccent:hover {
+            background-color: #9A3412 !important;
+            color: #FFFFFF !important;
+        }
+        #navbar a:hover, footer a:hover { color: #F9A8D4 !important; }
+        #navbar a.bg-limeaccent:hover { color: #FFFFFF !important; }
+        .glass-card-hover:hover { border-color: rgba(236,72,153,.55) !important; }
+        .text-gradient-lime {
+            background-image: linear-gradient(135deg,#EC4899 0%,#F97316 100%) !important;
+        }
+        .text-gradient-purple {
+            background-image: linear-gradient(135deg,#F9A8D4 0%,#FDBA74 100%) !important;
+        }
+        /* Restore a gentle pink-orange glow rather than the original neon colors. */
+        .glow-lime { box-shadow: 0 0 25px rgba(236,72,153,.20) !important; }
+        .glow-purple { box-shadow: 0 0 25px rgba(249,115,22,.18) !important; }
+    </style>
+</head>
+<body class="antialiased selection:bg-limeaccent selection:text-darkbg">
+
+    <!-- Ambient Background Blobs -->
+    <div class="fixed top-0 left-1/4 -translate-x-1/2 w-[500px] h-[500px] bg-indigopurple/15 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+    <div class="fixed top-1/3 right-0 w-[450px] h-[450px] bg-limeaccent/10 rounded-full blur-[150px] pointer-events-none -z-10"></div>
+    <div class="fixed bottom-10 left-10 w-[400px] h-[400px] bg-indigolight/10 rounded-full blur-[130px] pointer-events-none -z-10"></div>
+
+    <!-- 1. STICKY NAVBAR -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-darkbg/80 border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-limeaccent to-indigopurple p-[2px] transition-transform duration-300 group-hover:scale-105">
+                    <div class="w-full h-full bg-darkbg rounded-[10px] flex items-center justify-center">
+                        <span class="font-display font-extrabold text-xl text-limeaccent">Z</span>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-2xl tracking-tight text-white flex items-center gap-1">
+                        CreaZ<span class="text-limeaccent">.</span>
+                    </span>
+                    <span class="text-[10px] tracking-wider uppercase font-semibold text-gray-400 -mt-1">Creative Gen-Z</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
+                <a href="#tentang" class="hover:text-limeaccent transition-colors">Tentang</a>
+                <a href="#keunggulan" class="hover:text-limeaccent transition-colors">Keunggulan</a>
+                <a href="#layanan" class="hover:text-limeaccent transition-colors">Paket Layanan</a>
+                <a href="#portofolio" class="hover:text-limeaccent transition-colors">Portofolio</a>
+                <a href="#alur-kerja" class="hover:text-limeaccent transition-colors">Alur Kerja</a>
+                <a href="#tim" class="hover:text-limeaccent transition-colors">Tim Kami</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="#pemesanan" class="relative group px-6 py-2.5 rounded-full font-semibold text-sm text-darkbg bg-limeaccent hover:bg-limelight transition-all duration-300 transform hover:-translate-y-0.5 shadow-lg shadow-limeaccent/20">
+                    <i class="fa-solid fa-paper-plane mr-2"></i>Pesan Sekarang
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white focus:outline-none p-2">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-darkcard/95 backdrop-blur-2xl border-b border-white/10 px-4 pt-4 pb-6 space-y-3">
+            <a href="#tentang" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-limeaccent">Tentang</a>
+            <a href="#keunggulan" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-limeaccent">Keunggulan</a>
+            <a href="#layanan" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-limeaccent">Paket Layanan</a>
+            <a href="#portofolio" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-limeaccent">Portofolio</a>
+            <a href="#alur-kerja" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-limeaccent">Alur Kerja</a>
+            <a href="#tim" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-limeaccent">Tim Kami</a>
+            <div class="pt-2">
+                <a href="#pemesanan" class="mobile-link block w-full text-center px-6 py-3 rounded-xl font-bold text-darkbg bg-limeaccent hover:bg-limelight">
+                    <i class="fa-solid fa-paper-plane mr-2"></i>Pesan Sekarang
+                </a>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 text-left space-y-6">
+                    
+                    <!-- Promo Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border-limeaccent/30 text-limeaccent text-xs sm:text-sm font-semibold tracking-wide animate-pulse">
+                        <span class="text-base">🔥</span>
+                        <span>Promo Peluncuran: Diskon Spesial 5 Pelanggan Pertama!</span>
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+                        Abadikan Momen Terbaik, <br class="hidden sm:block"/>
+                        Bangun Citra Digital <br class="hidden sm:block"/>
+                        <span class="text-gradient-lime">Yang Stand Out.</span>
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-gray-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        <strong class="text-white font-semibold">CreaZ (Creative Gen-Z)</strong> menghadirkan solusi <span class="text-limeaccent font-medium">One-Stop Creative Service</span>—menggabungkan jasa fotografi, videografi sinematik, dan pengelolaan konten media sosial (Instagram & TikTok) dalam satu paket efisien untuk mahasiswa, organisasi kampus, hingga UMKM.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#layanan" class="px-8 py-4 rounded-2xl font-bold text-darkbg bg-limeaccent hover:bg-limelight transition-all duration-300 transform hover:-translate-y-1 shadow-lg shadow-limeaccent/20 flex items-center gap-3 text-base">
+                            <i class="fa-solid fa-list-check"></i>
+                            Pilih Paket Layanan
+                        </a>
+                        <a href="#portofolio" class="px-8 py-4 rounded-2xl font-bold text-white glass-card hover:bg-white/10 border-white/10 transition-all duration-300 flex items-center gap-3 text-base">
+                            <i class="fa-solid fa-circle-play text-indigolight"></i>
+                            Lihat Portofolio
+                        </a>
+                    </div>
+
+                    <!-- Trust indicators -->
+                    <div class="pt-6 border-t border-white/10 flex items-center gap-6 text-gray-400 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-building-columns text-limeaccent text-lg"></i>
+                            <span>Berbasis di UNNES Semarang</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-indigolight text-lg"></i>
+                            <span>100% Double Backup Aman</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Feature Visual Cards -->
+                <div class="lg:col-span-5 relative">
+                    <!-- Decorative Ring -->
+                    <div class="absolute -inset-1 bg-gradient-to-r from-limeaccent to-indigopurple rounded-3xl blur-2xl opacity-30"></div>
+                    
+                    <div class="relative space-y-4">
+                        
+                        <!-- Card 1 -->
+                        <div class="glass-card p-6 rounded-2xl border-white/10 flex items-start gap-4 transform hover:scale-[1.02] transition-transform">
+                            <div class="w-12 h-12 rounded-xl bg-limeaccent/10 border border-limeaccent/30 flex items-center justify-center text-limeaccent shrink-0">
+                                <i class="fa-solid fa-layer-group text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-white">2-in-1 Service Integration</h3>
+                                <p class="text-sm text-gray-400 mt-1">Dokumentasi momen berkualitas tinggi sekaligus pembuatan materi promosi media sosial dalam satu alur kerja.</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="glass-card p-6 rounded-2xl border-white/10 flex items-start gap-4 transform hover:scale-[1.02] transition-transform">
+                            <div class="w-12 h-12 rounded-xl bg-indigopurple/20 border border-indigopurple/40 flex items-center justify-center text-indigolight shrink-0">
+                                <i class="fa-solid fa-hard-drive text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-white">100% Double Backup Safe</h3>
+                                <p class="text-sm text-gray-400 mt-1">Seluruh arsip foto & video dicadangkan ganda di Hard Disk Eksternal 1TB dan Cloud Storage (Google One).</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="glass-card p-6 rounded-2xl border-white/10 flex items-start gap-4 transform hover:scale-[1.02] transition-transform">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i class="fa-solid fa-wallet text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-white">Kampus & UMKM Friendly</h3>
+                                <p class="text-sm text-gray-400 mt-1">Skema harga fleksibel (paket kombo / project-based) yang bersahabat dengan dompet mahasiswa & UMKM.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 3. TENTANG & KEUNGGULAN KOMPETITIF -->
+    <section id="tentang" class="py-20 relative bg-darkcard/40 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-limeaccent bg-limeaccent/10 px-4 py-1.5 rounded-full border border-limeaccent/20">Tentang CreaZ</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">
+                    Solusi Kreatif Terpadu Tanpa Ribet Mencari Banyak Vendor
+                </h2>
+                <p class="text-gray-400 text-base leading-relaxed">
+                    Banyak panitia acara dan pelaku UMKM memahami pentingnya dokumentasi dan eksistensi digital, namun terkendala alat, waktu, dan keterampilan teknis. <span class="text-white font-medium">CreaZ hadir menjembatani kesenjangan tersebut</span> dengan mengabungkan produksi visual dan strategi digital marketing dalam satu pintu.
+                </p>
+            </div>
+
+            <!-- 4 Keunggulan Grid -->
+            <div id="keunggulan" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
+                
+                <!-- Feature 1 -->
+                <div class="glass-card p-6 rounded-2xl glass-card-hover relative group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-limeaccent/20 to-limeaccent/5 border border-limeaccent/30 flex items-center justify-center text-limeaccent mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wand-magic-sparkles text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">One-Stop Creative Service</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Sekali pesan, Anda langsung mendapat foto dokumentasi acara, video highlight sinematik, desain poster, dan konten media sosial siap diunggah.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card p-6 rounded-2xl glass-card-hover relative group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigopurple/30 to-indigopurple/10 border border-indigopurple/40 flex items-center justify-center text-indigolight mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Keamanan Data Double Backup</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Garansi file aman! Semua foto & video retouched disimpan ganda di hard disk eksternal fisik dan cloud storage yang selalu siap diakses.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card p-6 rounded-2xl glass-card-hover relative group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-tags text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Harga Fleksibel & Terjangkau</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Pilihan sistem paket kombo maupun per proyek (project-based) yang disesuaikan khusus untuk anggaran mahasiswa, panitia event, & UMKM.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-card p-6 rounded-2xl glass-card-hover relative group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 to-purple-500/5 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bolt text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Kreativitas Gen-Z & Tren Terkini</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Eksekusi visual modern dengan software profesional (Canva Pro & CapCut Pro) yang relevan dengan algoritma Instagram Reels & TikTok terkini.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 4. LAYANAN & DAFTAR PAKET HARGA -->
+    <section id="layanan" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-limeaccent bg-limeaccent/10 px-4 py-1.5 rounded-full border border-limeaccent/20">Pilihan Paket Layanan</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">
+                    Investasi Terbaik Untuk Kenangan & Branding Anda
+                </h2>
+                <p class="text-gray-400 text-base">
+                    Pilih paket layanan dokumentasi acara atau retainer media sosial sesuai kebutuhan Anda.
+                </p>
+
+                <!-- Filter Category Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-6" id="pricing-filter">
+                    <button class="pricing-btn active px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-limeaccent text-darkbg shadow-md" data-category="all">
+                        Semua Paket
+                    </button>
+                    <button class="pricing-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all glass-card text-gray-300 hover:text-white hover:border-limeaccent/50" data-category="wisuda">
+                        Wisuda & Personal
+                    </button>
+                    <button class="pricing-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all glass-card text-gray-300 hover:text-white hover:border-limeaccent/50" data-category="event">
+                        Acara & Seminar
+                    </button>
+                    <button class="pricing-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all glass-card text-gray-300 hover:text-white hover:border-limeaccent/50" data-category="medsos">
+                        Digital Marketing UMKM
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pricing Grid (5 Cards) -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch pt-4">
+                
+                <!-- Card 1: Wisuda Solo -->
+                <div class="pricing-card glass-card p-8 rounded-3xl border-white/10 flex flex-col justify-between relative group hover:border-limeaccent/40 transition-all" data-category="wisuda">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-bold tracking-wider text-limeaccent uppercase bg-limeaccent/10 px-3 py-1 rounded-full">Wisuda Solo</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-2">Dokumentasi Wisuda Solo</h3>
+                        <p class="text-xs text-gray-400 mb-6">Cocok untuk momen kelulusan personal yang berkesan dan estetik.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-white/10">
+                            <span class="text-xs text-gray-400 block mb-1">Mulai Dari</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-sm font-semibold text-limeaccent">Rp</span>
+                                <span class="font-display text-3xl font-extrabold text-white">250.000</span>
+                                <span class="text-xs text-gray-400"> - 450rb</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-gray-300 mb-8">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Sesi foto 1–2 jam liputan</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>All raw files + Softcopy retouch HD</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Mini album eksklusif fisik</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Penyimpanan Cloud Storage aman</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackage('Dokumentasi Wisuda Solo', '250000 - 450000')" class="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white glass-card hover:bg-limeaccent hover:text-darkbg transition-all duration-300 border-white/10">
+                        Pesan Paket Ini
+                    </button>
+                </div>
+
+                <!-- Card 2: Wisuda Lengkap (Popular Badge) -->
+                <div class="pricing-card glass-card p-8 rounded-3xl border-limeaccent/50 flex flex-col justify-between relative group glow-lime bg-gradient-to-b from-darkcard to-darkbg" data-category="wisuda">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-limeaccent to-limelight text-darkbg text-xs font-black uppercase tracking-wider py-1 px-4 rounded-full shadow-md">
+                        ⭐ Populer Wisuda
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-4 pt-2">
+                            <span class="text-xs font-bold tracking-wider text-limeaccent uppercase bg-limeaccent/10 px-3 py-1 rounded-full">Wisuda Combo</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-2">Wisuda Lengkap (Foto + Video)</h3>
+                        <p class="text-xs text-gray-400 mb-6">Paket terlengkap abadikan momen wisuda bersama keluarga & sahabat.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-white/10">
+                            <span class="text-xs text-gray-400 block mb-1">Mulai Dari</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-sm font-semibold text-limeaccent">Rp</span>
+                                <span class="font-display text-3xl font-extrabold text-white">600.000</span>
+                                <span class="text-xs text-gray-400"> - 900rb</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-gray-300 mb-8">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Sesi foto lengkap solo & grup</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Video highlight sinematik 1-2 menit</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Album cetak fisik + cetak bingkai</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Double Backup (Hard Disk + Cloud)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackage('Paket Wisuda Lengkap', '600000 - 900000')" class="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-darkbg bg-limeaccent hover:bg-limelight transition-all duration-300 shadow-md">
+                        Pesan Paket Ini
+                    </button>
+                </div>
+
+                <!-- Card 3: Acara Organisasi / Seminar -->
+                <div class="pricing-card glass-card p-8 rounded-3xl border-white/10 flex flex-col justify-between relative group hover:border-limeaccent/40 transition-all" data-category="event">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-bold tracking-wider text-indigolight uppercase bg-indigopurple/20 px-3 py-1 rounded-full">Half-Day Event</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-2">Acara / Seminar Organisasi</h3>
+                        <p class="text-xs text-gray-400 mb-6">Ideal untuk kegiatan kepanitiaan, seminar kampus, & gathering UKM.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-white/10">
+                            <span class="text-xs text-gray-400 block mb-1">Mulai Dari</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-sm font-semibold text-limeaccent">Rp</span>
+                                <span class="font-display text-3xl font-extrabold text-white">750.000</span>
+                                <span class="text-xs text-gray-400"> - 1.5 Jt</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-gray-300 mb-8">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Liputan setengah hari (max 4-5 jam)</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Dokumentasi foto acara lengkap</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Video liputan rekap & teaser event</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Penyerahan cepat untuk publikasi</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackage('Paket Acara / Seminar Organisasi', '750000 - 1500000')" class="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white glass-card hover:bg-limeaccent hover:text-darkbg transition-all duration-300 border-white/10">
+                        Pesan Paket Ini
+                    </button>
+                </div>
+
+                <!-- Card 4: Full Day Event + Medsos -->
+                <div class="pricing-card glass-card p-8 rounded-3xl border-indigopurple/50 flex flex-col justify-between relative group glow-purple" data-category="event">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-indigopurple to-purple-500 text-white text-xs font-black uppercase tracking-wider py-1 px-4 rounded-full shadow-md">
+                        🔥 Best Value Event
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-4 pt-2">
+                            <span class="text-xs font-bold tracking-wider text-indigolight uppercase bg-indigopurple/20 px-3 py-1 rounded-full">Full-Day Combo</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-2">Acara Full Day + Medsos</h3>
+                        <p class="text-xs text-gray-400 mb-6">Solusi komplit liputan event besar plus siap materi unggah medsos.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-white/10">
+                            <span class="text-xs text-gray-400 block mb-1">Mulai Dari</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-sm font-semibold text-limeaccent">Rp</span>
+                                <span class="font-display text-3xl font-extrabold text-white">1.500.000</span>
+                                <span class="text-xs text-gray-400"> - 2.5 Jt</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-gray-300 mb-8">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Liputan penuh seharian (Full Day)</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Foto & video dokumentasi lengkap</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Video Reels/TikTok highlight tren</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Double Backup (Hard Disk + Cloud)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackage('Paket Acara Full Day + Medsos', '1500000 - 2500000')" class="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white bg-indigopurple hover:bg-indigolight transition-all duration-300 shadow-md">
+                        Pesan Paket Ini
+                    </button>
+                </div>
+
+                <!-- Card 5: Retainer Digital Marketing UMKM -->
+                <div class="pricing-card glass-card p-8 rounded-3xl border-white/10 flex flex-col justify-between relative group hover:border-limeaccent/40 transition-all" data-category="medsos">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-bold tracking-wider text-emerald-400 uppercase bg-emerald-500/10 px-3 py-1 rounded-full">Monthly Retainer</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-2">Retainer Medsos UMKM</h3>
+                        <p class="text-xs text-gray-400 mb-6">Pengelolaan rutin visual branding Instagram & TikTok usaha Anda.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-white/10">
+                            <span class="text-xs text-gray-400 block mb-1">Mulai Dari</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-sm font-semibold text-limeaccent">Rp</span>
+                                <span class="font-display text-3xl font-extrabold text-white">750.000</span>
+                                <span class="text-xs text-gray-400"> / bulan</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-gray-300 mb-8">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Perencanaan & produksi konten rutin</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Desain feed poster & editing Reels/TikTok</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Optimasi visual branding UMKM</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-limeaccent text-base"></i>
+                                <span>Laporan performa konten bulanan</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackage('Paket Retainer Medsos UMKM', '750000/bulan')" class="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white glass-card hover:bg-limeaccent hover:text-darkbg transition-all duration-300 border-white/10">
+                        Pesan Paket Ini
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 5. ETALASE PORTOFOLIO INTERAKTIF -->
+    <section id="portofolio" class="py-20 relative bg-darkcard/30 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-limeaccent bg-limeaccent/10 px-4 py-1.5 rounded-full border border-limeaccent/20">Hasil Karya Karya CreaZ</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">
+                    Portofolio Visual & Konten Kreatif
+                </h2>
+                <p class="text-gray-400 text-base">
+                    Bukti nyata kualitas pengambilan foto, videografi sinematik, dan kurasi konten media sosial kami.
+                </p>
+
+                <!-- Portfolio Tab Filter -->
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-4" id="portfolio-filter">
+                    <button class="port-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-limeaccent text-darkbg" data-tab="all">Semua</button>
+                    <button class="port-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all glass-card text-gray-300 hover:text-white" data-tab="wisuda">Wisuda</button>
+                    <button class="port-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all glass-card text-gray-300 hover:text-white" data-tab="event">Event & Seminar</button>
+                    <button class="port-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all glass-card text-gray-300 hover:text-white" data-tab="umkm">Konten UMKM</button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+                
+                <!-- Portfolio Item 1 -->
+                <div class="port-item glass-card rounded-2xl overflow-hidden group cursor-pointer border-white/10 hover:border-limeaccent/50 transition-all duration-300" data-cat="wisuda" onclick="openPortfolioModal('Momen Wisuda UNNES 2026', 'Wisuda', 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80', 'Dokumentasi wisuda solo berkonsep natural outdoor di area kampus UNNES dengan sentuhan retouch warna warm & elegant.')">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80" alt="Wisuda Solo UNNES" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkbg via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-limeaccent text-darkbg text-xs font-bold px-3 py-1 rounded-full">Wisuda</span>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <h4 class="font-display font-bold text-lg text-white group-hover:text-limeaccent transition-colors">Momen Wisuda Solo UNNES</h4>
+                            <p class="text-xs text-gray-300 mt-1">Retouch HD & Mini Album Physical</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 2 -->
+                <div class="port-item glass-card rounded-2xl overflow-hidden group cursor-pointer border-white/10 hover:border-limeaccent/50 transition-all duration-300" data-cat="event" onclick="openPortfolioModal('Seminar Technopreneurship FT UNNES', 'Event & Seminar', 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80', 'Liputan full event seminar nasional dengan 300+ peserta. Menghasilkan foto stage, dokumentasi audiens, dan video teaser 60 detik.')">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" alt="Seminar FT UNNES" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkbg via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-indigopurple text-white text-xs font-bold px-3 py-1 rounded-full">Event & Seminar</span>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <h4 class="font-display font-bold text-lg text-white group-hover:text-limeaccent transition-colors">Seminar Technopreneurship FT</h4>
+                            <p class="text-xs text-gray-300 mt-1">Half-Day Liputan & Video Teaser</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 3 -->
+                <div class="port-item glass-card rounded-2xl overflow-hidden group cursor-pointer border-white/10 hover:border-limeaccent/50 transition-all duration-300" data-cat="umkm" onclick="openPortfolioModal('Visual Branding Coffee Shop Lokal', 'Konten UMKM', 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80', 'Pengelolaan feed Instagram & TikTok mingguan untuk kafe sekitar kampus UNNES. Meningkatkan engagement rate hingga 40%.')">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Branding Coffee Shop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkbg via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full">Konten UMKM</span>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <h4 class="font-display font-bold text-lg text-white group-hover:text-limeaccent transition-colors">Branding Visual Coffee Shop</h4>
+                            <p class="text-xs text-gray-300 mt-1">Retainer Feed & Short Video Reels</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 4 -->
+                <div class="port-item glass-card rounded-2xl overflow-hidden group cursor-pointer border-white/10 hover:border-limeaccent/50 transition-all duration-300" data-cat="wisuda" onclick="openPortfolioModal('Wisuda Combo Sahabat & Keluarga', 'Wisuda', 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80', 'Sesi foto grup wisuda lengkap dengan cinematic video highlight 2 menit yang diisi lagu sesuai request klien.')">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80" alt="Wisuda Group" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkbg via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-limeaccent text-darkbg text-xs font-bold px-3 py-1 rounded-full">Wisuda</span>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <h4 class="font-display font-bold text-lg text-white group-hover:text-limeaccent transition-colors">Sesi Wisuda Combo Sahabat</h4>
+                            <p class="text-xs text-gray-300 mt-1">Foto Grup & Video Sinematik</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 5 -->
+                <div class="port-item glass-card rounded-2xl overflow-hidden group cursor-pointer border-white/10 hover:border-limeaccent/50 transition-all duration-300" data-cat="event" onclick="openPortfolioModal('Gathering & Inaugurasi Organisasi Kampus', 'Event & Seminar', 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80', 'Dokumentasi acara outdoor malam hari dengan pencahayaan profesional dan video kenang-kenangan kepengurusan.')">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80" alt="Gathering Kampus" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkbg via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-indigopurple text-white text-xs font-bold px-3 py-1 rounded-full">Event & Seminar</span>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <h4 class="font-display font-bold text-lg text-white group-hover:text-limeaccent transition-colors">Gathering Organisasi Mahasiswa</h4>
+                            <p class="text-xs text-gray-300 mt-1">Full-Day Photo & Reel Highlight</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 6 -->
+                <div class="port-item glass-card rounded-2xl overflow-hidden group cursor-pointer border-white/10 hover:border-limeaccent/50 transition-all duration-300" data-cat="umkm" onclick="openPortfolioModal('Production & Editing Suite Video TikTok', 'Konten UMKM', 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80', 'Editing cepat menggunakan CapCut Pro & Canva Pro untuk materi promosi produk streetwear lokal Semarang.')">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80" alt="Video Content Creation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkbg via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full">Konten UMKM</span>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <h4 class="font-display font-bold text-lg text-white group-hover:text-limeaccent transition-colors">Produksi Short Video TikTok</h4>
+                            <p class="text-xs text-gray-300 mt-1">Editing CapCut Pro & Visual Layout</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 6. ALUR KERJA (4 LANGKAH MUDAH) -->
+    <section id="alur-kerja" class="py-20 relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-limeaccent bg-limeaccent/10 px-4 py-1.5 rounded-full border border-limeaccent/20">Proses Kerja Cepat</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">
+                    4 Langkah Praktis Kerja Sama Bersama CreaZ
+                </h2>
+                <p class="text-gray-400 text-base">
+                    Alur kerja profesional yang terstruktur dari konsultasi hingga penyerahan hasil akhir.
+                </p>
+            </div>
+
+            <!-- Steps Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+                
+                <!-- Step 1 -->
+                <div class="glass-card p-6 rounded-2xl relative border-white/10 hover:border-limeaccent/40 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-limeaccent text-darkbg font-display font-extrabold text-xl flex items-center justify-center mb-6 shadow-md shadow-limeaccent/20">
+                        01
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Konsultasi & Pilih Paket</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Diskusikan kebutuhan dokumentasi atau media sosial Anda via WhatsApp / Form online, tentukan tanggal, dan pilih paket harga sesuai budget.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="glass-card p-6 rounded-2xl relative border-white/10 hover:border-limeaccent/40 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-indigopurple text-white font-display font-extrabold text-xl flex items-center justify-center mb-6 shadow-md shadow-indigopurple/20">
+                        02
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Produksi Visual On-Location</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Tim fotografer & videografer CreaZ hadir tepat waktu di lokasi acara membawa peralatan kamera profesional siap mengabadikan momen.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="glass-card p-6 rounded-2xl relative border-white/10 hover:border-limeaccent/40 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-400 text-darkbg font-display font-extrabold text-xl flex items-center justify-center mb-6 shadow-md shadow-emerald-400/20">
+                        03
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Editing & Double Backup</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Proses retouch foto & editing video menggunakan Canva Pro & CapCut Pro, dilanjutkan backup ganda di Hard Disk 1TB & Cloud.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="glass-card p-6 rounded-2xl relative border-white/10 hover:border-limeaccent/40 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500 text-white font-display font-extrabold text-xl flex items-center justify-center mb-6 shadow-md shadow-purple-500/20">
+                        04
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Penyerahan & Evaluasi</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Hasil akhir diserahkan via link Cloud Storage / album cetak. Kami mengumpulkan ulasan & umpan balik Anda demi kepuasan 100%.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 7. TIM PENDIRI (CORE TEAM CREAZ) -->
+    <section id="tim" class="py-20 relative bg-darkcard/40 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-limeaccent bg-limeaccent/10 px-4 py-1.5 rounded-full border border-limeaccent/20">Tim Kreatif Mahasiswa</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">
+                    Talenta Di Balik CreaZ (Creative Gen-Z)
+                </h2>
+                <p class="text-gray-400 text-base">
+                    Kolaborasi mahasiswa Pendidikan Teknik Informatika dan Komputer (PTIK), Jurusan Teknik Elektro, Fakultas Teknik, Universitas Negeri Semarang (UNNES).
+                </p>
+            </div>
+
+            <!-- Team Members Grid (5 Members) -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                
+                <!-- Member 1 -->
+                <div class="glass-card p-5 rounded-2xl text-center glass-card-hover group">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-limeaccent to-indigopurple p-[2px] mb-4 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-darkcard rounded-full flex items-center justify-center text-white font-display font-bold text-2xl">
+                            AA
+                        </div>
+                    </div>
+                    <h4 class="font-display font-bold text-base text-white group-hover:text-limeaccent transition-colors">Afiq Anwarul Karim</h4>
+                    <span class="text-xs font-semibold text-limeaccent block mt-0.5">NIM: 2405090055</span>
+                    <p class="text-[11px] text-gray-400 mt-2">Fotografer Utama & Visual Strategist</p>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="glass-card p-5 rounded-2xl text-center glass-card-hover group">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-indigopurple to-purple-500 p-[2px] mb-4 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-darkcard rounded-full flex items-center justify-center text-white font-display font-bold text-2xl">
+                            HD
+                        </div>
+                    </div>
+                    <h4 class="font-display font-bold text-base text-white group-hover:text-limeaccent transition-colors">Hafiz Dwijayanto</h4>
+                    <span class="text-xs font-semibold text-indigolight block mt-0.5">NIM: 2405090056</span>
+                    <p class="text-[11px] text-gray-400 mt-2">Videografer & Cinematic Editor</p>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="glass-card p-5 rounded-2xl text-center glass-card-hover group">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-emerald-400 to-limeaccent p-[2px] mb-4 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-darkcard rounded-full flex items-center justify-center text-white font-display font-bold text-2xl">
+                            MZ
+                        </div>
+                    </div>
+                    <h4 class="font-display font-bold text-base text-white group-hover:text-limeaccent transition-colors">Muh Sa'da Zidan</h4>
+                    <span class="text-xs font-semibold text-emerald-400 block mt-0.5">NIM: 2405090057</span>
+                    <p class="text-[11px] text-gray-400 mt-2">Digital Marketer & Content Planner</p>
+                </div>
+
+                <!-- Member 4 -->
+                <div class="glass-card p-5 rounded-2xl text-center glass-card-hover group">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-purple-400 to-indigopurple p-[2px] mb-4 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-darkcard rounded-full flex items-center justify-center text-white font-display font-bold text-2xl">
+                            MF
+                        </div>
+                    </div>
+                    <h4 class="font-display font-bold text-base text-white group-hover:text-limeaccent transition-colors">Muhammad Fachrul I.</h4>
+                    <span class="text-xs font-semibold text-purple-400 block mt-0.5">NIM: 2405090064</span>
+                    <p class="text-[11px] text-gray-400 mt-2">Editor Grafis & Layout Specialist</p>
+                </div>
+
+                <!-- Member 5 -->
+                <div class="glass-card p-5 rounded-2xl text-center glass-card-hover group">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-limeaccent to-emerald-400 p-[2px] mb-4 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-darkcard rounded-full flex items-center justify-center text-white font-display font-bold text-2xl">
+                            MA
+                        </div>
+                    </div>
+                    <h4 class="font-display font-bold text-base text-white group-hover:text-limeaccent transition-colors">Muhammad Affan F.</h4>
+                    <span class="text-xs font-semibold text-limeaccent block mt-0.5">NIM: 2405090070</span>
+                    <p class="text-[11px] text-gray-400 mt-2">Data Manager & Client Relations</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 8. PUSAT PEMESANAN & KONSULTASI INTERAKTIF -->
+    <section id="pemesanan" class="py-20 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="glass-card p-8 sm:p-12 rounded-3xl border-white/10 relative overflow-hidden shadow-2xl">
+                <!-- Ambient Glow inside card -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-limeaccent/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Header Form -->
+                <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-limeaccent bg-limeaccent/10 px-4 py-1.5 rounded-full border border-limeaccent/20">Formulir Reservasi</span>
+                    <h2 class="font-display text-3xl font-extrabold text-white">
+                        Pesan Jasa Creative CreaZ Sekarang
+                    </h2>
+                    <p class="text-gray-400 text-sm">
+                        Isi formulir di bawah ini. Tim kami akan langsung menghubungi Anda via WhatsApp untuk konfirmasi detail dan konsultasi gratis!
+                    </p>
+                </div>
+
+                <!-- Form Interactive -->
+                <form id="order-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <!-- Nama Lengkap -->
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Nama Lengkap <span class="text-limeaccent">*</span></label>
+                            <input type="text" id="form-name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3.5 rounded-xl bg-darkbg/80 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-limeaccent transition-colors text-sm">
+                        </div>
+
+                        <!-- Asal Instansi / UMKM -->
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Instansi / Organisasi / UMKM <span class="text-limeaccent">*</span></label>
+                            <input type="text" id="form-instansi" required placeholder="Contoh: HIMA PTIK UNNES / Kafe Semarang" class="w-full px-4 py-3.5 rounded-xl bg-darkbg/80 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-limeaccent transition-colors text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <!-- Nomor WhatsApp -->
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Nomor WhatsApp <span class="text-limeaccent">*</span></label>
+                            <input type="tel" id="form-whatsapp" required placeholder="Contoh: 081234567890" class="w-full px-4 py-3.5 rounded-xl bg-darkbg/80 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-limeaccent transition-colors text-sm">
+                        </div>
+
+                        <!-- Tanggal Pelaksanaan -->
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Tanggal Acara / Mulai <span class="text-limeaccent">*</span></label>
+                            <input type="date" id="form-date" required class="w-full px-4 py-3.5 rounded-xl bg-darkbg/80 border border-white/10 text-white focus:outline-none focus:border-limeaccent transition-colors text-sm">
+                        </div>
+                    </div>
+
+                    <!-- Pilihan Paket Layanan -->
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Pilih Paket Layanan <span class="text-limeaccent">*</span></label>
+                        <select id="form-package" onchange="updatePriceEstimate()" required class="w-full px-4 py-3.5 rounded-xl bg-darkbg/80 border border-white/10 text-white focus:outline-none focus:border-limeaccent transition-colors text-sm">
+                            <option value="" disabled selected>-- Pilih Layanan CreaZ --</option>
+                            <option value="Dokumentasi Wisuda Solo" data-price="Rp 250.000 - Rp 450.000">Dokumentasi Wisuda Solo (Rp 250rb - 450rb)</option>
+                            <option value="Paket Wisuda Lengkap" data-price="Rp 600.000 - Rp 900.000">Paket Wisuda Lengkap (Rp 600rb - 900rb)</option>
+                            <option value="Paket Acara / Seminar Organisasi" data-price="Rp 750.000 - Rp 1.500.000">Acara / Seminar Organisasi (Rp 750rb - 1.5 Jt)</option>
+                            <option value="Paket Acara Full Day + Medsos" data-price="Rp 1.500.000 - Rp 2.500.000">Acara Full Day + Content Medsos (Rp 1.5 Jt - 2.5 Jt)</option>
+                            <option value="Paket Retainer Medsos UMKM" data-price="Mulai Rp 750.000 / bulan">Retainer Media Sosial UMKM (Mulai Rp 750rb/bln)</option>
+                        </select>
+                    </div>
+
+                    <!-- Realtime Price Estimator Display -->
+                    <div id="price-display-box" class="hidden p-4 rounded-xl bg-limeaccent/10 border border-limeaccent/30 flex justify-between items-center text-sm">
+                        <span class="text-gray-300 font-medium">Estimasi Biaya Paket:</span>
+                        <span id="price-display-text" class="font-display font-extrabold text-limeaccent text-lg">Rp 0</span>
+                    </div>
+
+                    <!-- Catatan Kebutuhan -->
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Catatan Tambahan / Konsep Khusus</label>
+                        <textarea id="form-notes" rows="3" placeholder="Tuliskan lokasi acara, konsep foto yang diinginkan, atau pertanyaan tambahan..." class="w-full px-4 py-3.5 rounded-xl bg-darkbg/80 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-limeaccent transition-colors text-sm"></textarea>
+                    </div>
+
+                    <!-- Submit CTA Button -->
+                    <button type="submit" class="w-full py-4 rounded-xl font-bold text-base text-darkbg bg-limeaccent hover:bg-limelight transition-all duration-300 shadow-xl shadow-limeaccent/20 flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        Kirim Pesanan & Konsultasi via WhatsApp
+                    </button>
+
+                    <p class="text-center text-xs text-gray-400">
+                        🔒 Data Anda dijamin aman. Tim CreaZ UNNES akan membalas pesan Anda dalam hitungan menit.
+                    </p>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 9. FAQ (PERTANYAAN UMUM) -->
+    <section class="py-20 relative bg-darkcard/30 border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-limeaccent bg-limeaccent/10 px-4 py-1.5 rounded-full border border-limeaccent/20">FAQ</span>
+                <h2 class="font-display text-3xl font-extrabold text-white">
+                    Pertanyaan Yang Sering Diajukan
+                </h2>
+                <p class="text-gray-400 text-sm">
+                    Temukan jawaban cepat mengenai alur pemesanan dan garansi keamanan layanan kami.
+                </p>
+            </div>
+
+            <div class="space-y-4" id="faq-accordion">
+                
+                <!-- FAQ Item 1 -->
+                <div class="glass-card rounded-2xl border-white/10 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-display font-semibold text-base text-white">Bagaimana cara klaim Promo Peluncuran 5 Pelanggan Pertama?</span>
+                        <i class="fa-solid fa-chevron-down text-limeaccent transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-4">
+                        Promo diskon spesial peluncuran otomatis berlaku bagi 5 pelanggan pertama yang melakukan booking DP melalui formulir di landing page ini. Tim kami akan menginformasikan sisa kuota promo saat Anda mengirimkan detail pemesanan.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="glass-card rounded-2xl border-white/10 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-display font-semibold text-base text-white">Bagaimana mekanisme Garansi Double Backup data pelanggan?</span>
+                        <i class="fa-solid fa-chevron-down text-limeaccent transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-4">
+                        Setiap foto & video hasil retouch disimpan ganda di Hard Disk Eksternal 1TB fisik milik agensi serta diunggah ke Google One Cloud Storage. Link download cloud akan aktif selama 6 bulan sehingga Anda tidak perlu khawatir kehilangan file.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="glass-card rounded-2xl border-white/10 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-display font-semibold text-base text-white">Apakah bisa menyesuaikan paket dengan anggaran terbatas?</span>
+                        <i class="fa-solid fa-chevron-down text-limeaccent transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-4">
+                        Sangat bisa! CreaZ menyediakan opsi pembayaran per proyek (project-based) yang bisa dikustomisasi sesuai anggaran khusus organisasi mahasiswa, panitia event kampus, maupun UMKM lokal.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="glass-card rounded-2xl border-white/10 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-display font-semibold text-base text-white">Berapa lama proses editing hingga hasil siap diserahkan?</span>
+                        <i class="fa-solid fa-chevron-down text-limeaccent transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-4">
+                        Untuk dokumentasi foto wisuda/event preview raw file diberikan maksimal 1x24 jam. Hasil foto retouched & video highlight selesai dalam 3-5 hari kerja. Untuk konten retainer medsos, jadwal pengunggahan disesuaikan dengan kalender konten bulanan yang disepakati.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 10. FOOTER -->
+    <footer class="bg-darkbg border-t border-white/10 py-12 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-8 pb-12 border-b border-white/10">
+                
+                <!-- Brand Info -->
+                <div class="md:col-span-5 space-y-4">
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-limeaccent to-indigopurple p-[2px]">
+                            <div class="w-full h-full bg-darkbg rounded-[10px] flex items-center justify-center">
+                                <span class="font-display font-extrabold text-xl text-limeaccent">Z</span>
+                            </div>
+                        </div>
+                        <span class="font-display font-bold text-2xl text-white">CreaZ<span class="text-limeaccent">.</span></span>
+                    </a>
+                    <p class="text-gray-400 text-sm max-w-sm leading-relaxed">
+                        Creative Gen-Z Agency. One-Stop Creative Service yang mengintegrasikan jasa fotografi, videografi sinematik, dan digital marketing untuk lingkungan kampus & UMKM.
+                    </p>
+                    <div class="flex items-center gap-4 pt-2">
+                        <a href="https://instagram.com" target="_blank" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-gray-300 hover:text-limeaccent hover:border-limeaccent/50 transition-colors">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-gray-300 hover:text-limeaccent hover:border-limeaccent/50 transition-colors">
+                            <i class="fa-brands fa-tiktok text-lg"></i>
+                        </a>
+                        <a href="https://wa.me/6281234567890" target="_blank" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-gray-300 hover:text-limeaccent hover:border-limeaccent/50 transition-colors">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="md:col-span-3 space-y-3">
+                    <h5 class="font-display font-bold text-sm text-white uppercase tracking-wider">Navigasi</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#tentang" class="hover:text-limeaccent transition-colors">Tentang Kami</a></li>
+                        <li><a href="#keunggulan" class="hover:text-limeaccent transition-colors">Keunggulan Utama</a></li>
+                        <li><a href="#layanan" class="hover:text-limeaccent transition-colors">Paket Layanan & Harga</a></li>
+                        <li><a href="#portofolio" class="hover:text-limeaccent transition-colors">Portofolio Karya</a></li>
+                        <li><a href="#tim" class="hover:text-limeaccent transition-colors">Tim Pendiri Mahasiswa</a></li>
+                    </ul>
+                </div>
+
+                <!-- Campus Base Info -->
+                <div class="md:col-span-4 space-y-3">
+                    <h5 class="font-display font-bold text-sm text-white uppercase tracking-wider">Basis Operasional</h5>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        <i class="fa-solid fa-location-dot text-limeaccent mr-2"></i>
+                        Pendidikan Teknik Informatika dan Komputer (PTIK), Jurusan Teknik Elektro, Fakultas Teknik, Universitas Negeri Semarang (UNNES), Sekaran, Gunungpati, Kota Semarang, Jawa Tengah.
+                    </p>
+                    <p class="text-xs text-gray-500 pt-2">
+                        Tugas Mata Kuliah Technopreneurship 2026 — Dosen Pengampu: Fitria Ekarini, S.Pd., M.Pd.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 CreaZ (Creative Gen-Z) UNNES. All rights reserved.</p>
+                <p>Designed with <i class="fa-solid fa-heart text-limeaccent"></i> by Kelompok 2 Rombel 2 PTIK UNNES</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- MODAL PORTOFOLIO PREVIEW -->
+    <div id="portfolio-modal" class="fixed inset-0 z-50 hidden bg-darkbg/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card max-w-2xl w-full rounded-3xl border-white/20 overflow-hidden relative shadow-2xl animate-fade-in">
+            <button onclick="closePortfolioModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-darkbg/80 text-white flex items-center justify-center hover:bg-limeaccent hover:text-darkbg transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="h-64 sm:h-80 w-full relative">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-darkcard via-transparent to-transparent"></div>
+            </div>
+            <div class="p-6 sm:p-8 space-y-3 bg-darkcard">
+                <span id="modal-category" class="text-xs font-bold px-3 py-1 rounded-full bg-limeaccent text-darkbg uppercase"></span>
+                <h3 id="modal-title" class="font-display font-bold text-2xl text-white"></h3>
+                <p id="modal-desc" class="text-sm text-gray-300 leading-relaxed"></p>
+                <div class="pt-4 flex justify-end">
+                    <a href="#pemesanan" onclick="closePortfolioModal()" class="px-6 py-2.5 rounded-xl font-bold text-xs text-darkbg bg-limeaccent hover:bg-limelight transition-all">
+                        Pesan Layanan Serupa
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL ORDER SUBMITTED CONFIRMATION -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden bg-darkbg/85 backdrop-blur-lg flex items-center justify-center p-4">
+        <div class="glass-card max-w-lg w-full rounded-3xl border-limeaccent/40 p-8 text-center relative shadow-2xl space-y-6">
+            <div class="w-16 h-16 mx-auto rounded-full bg-limeaccent/20 border border-limeaccent text-limeaccent flex items-center justify-center text-3xl animate-bounce">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            
+            <div class="space-y-2">
+                <h3 class="font-display font-bold text-2xl text-white">Pesanan Berhasil Disiapakan!</h3>
+                <p class="text-xs text-gray-300">Ringkasan pesanan Anda siap dikirimkan ke WhatsApp resmi CreaZ UNNES.</p>
+            </div>
+
+            <!-- Order Summary Box -->
+            <div id="modal-summary-box" class="bg-darkbg/90 p-4 rounded-2xl text-left text-xs space-y-2 border border-white/10 font-mono text-gray-300">
+                <!-- Injected via JavaScript -->
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <button onclick="sendToWhatsApp()" class="w-full py-3.5 rounded-xl font-bold text-sm text-darkbg bg-limeaccent hover:bg-limelight transition-all flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    Buka WhatsApp Sekarang
+                </button>
+                <button onclick="copyOrderMessage()" class="w-full py-3 rounded-xl font-bold text-xs text-white glass-card hover:bg-white/10 transition-all border-white/10">
+                    <i class="fa-regular fa-copy mr-2"></i>Salin Teks Pesanan
+                </button>
+                <button onclick="closeOrderModal()" class="text-xs text-gray-400 hover:text-white pt-1">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Global variables for form state & generated message
+        let generatedWAMessage = "";
+        let whatsappNumber = "6281234567890"; // Nombor WA Resmi CreaZ
+
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Pricing Filter Functionality
+        const pricingBtns = document.querySelectorAll('#pricing-filter .pricing-btn');
+        const pricingCards = document.querySelectorAll('.pricing-card');
+
+        pricingBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                pricingBtns.forEach(b => {
+                    b.classList.remove('bg-limeaccent', 'text-darkbg', 'shadow-md');
+                    b.classList.add('glass-card', 'text-gray-300');
+                });
+                btn.classList.add('bg-limeaccent', 'text-darkbg', 'shadow-md');
+                btn.classList.remove('glass-card', 'text-gray-300');
+
+                const cat = btn.getAttribute('data-category');
+                pricingCards.forEach(card => {
+                    if (cat === 'all' || card.getAttribute('data-category') === cat) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. Portfolio Tab Filter
+        const portBtns = document.querySelectorAll('#portfolio-filter .port-btn');
+        const portItems = document.querySelectorAll('#portfolio-grid .port-item');
+
+        portBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                portBtns.forEach(b => {
+                    b.classList.remove('bg-limeaccent', 'text-darkbg');
+                    b.classList.add('glass-card', 'text-gray-300');
+                });
+                btn.classList.add('bg-limeaccent', 'text-darkbg');
+                btn.classList.remove('glass-card', 'text-gray-300');
+
+                const tab = btn.getAttribute('data-tab');
+                portItems.forEach(item => {
+                    if (tab === 'all' || item.getAttribute('data-cat') === tab) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 4. Select Package from Price Cards
+        function selectPackage(packageName, priceRange) {
+            const selectElem = document.getElementById('form-package');
+            for (let i = 0; i < selectElem.options.length; i++) {
+                if (selectElem.options[i].value === packageName) {
+                    selectElem.selectedIndex = i;
+                    break;
+                }
+            }
+            updatePriceEstimate();
+            
+            // Scroll smoothly to order form
+            const formSection = document.getElementById('pemesanan');
+            formSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 5. Realtime Price Estimator Display
+        function updatePriceEstimate() {
+            const selectElem = document.getElementById('form-package');
+            const selectedOption = selectElem.options[selectElem.selectedIndex];
+            const priceDisplayBox = document.getElementById('price-display-box');
+            const priceDisplayText = document.getElementById('price-display-text');
+
+            if (selectedOption && selectedOption.value !== "") {
+                const price = selectedOption.getAttribute('data-price');
+                priceDisplayText.textContent = price;
+                priceDisplayBox.classList.remove('hidden');
+            } else {
+                priceDisplayBox.classList.add('hidden');
+            }
+        }
+
+        // 6. Portfolio Modal Functions
+        function openPortfolioModal(title, category, imgUrl, description) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-category').textContent = category;
+            document.getElementById('modal-img').src = imgUrl;
+            document.getElementById('modal-desc').textContent = description;
+            
+            const modal = document.getElementById('portfolio-modal');
+            modal.classList.remove('hidden');
+        }
+
+        function closePortfolioModal() {
+            document.getElementById('portfolio-modal').classList.add('hidden');
+        }
+
+        // 7. Form Handler & Submit Modal
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('form-name').value;
+            const instansi = document.getElementById('form-instansi').value;
+            const whatsapp = document.getElementById('form-whatsapp').value;
+            const date = document.getElementById('form-date').value;
+            const packageVal = document.getElementById('form-package').value;
+            const notes = document.getElementById('form-notes').value || '-';
+
+            const selectElem = document.getElementById('form-package');
+            const priceVal = selectElem.options[selectElem.selectedIndex].getAttribute('data-price');
+
+            // Format message for WhatsApp
+            generatedWAMessage = `Halo CreaZ (Creative Gen-Z UNNES)! Saya ingin melakukan reservasi jasa kreatif:\n\n` +
+                `📌 *Nama:* ${name}\n` +
+                `🏢 *Instansi/UMKM:* ${instansi}\n` +
+                `📱 *WhatsApp:* ${whatsapp}\n` +
+                `📅 *Tanggal Event:* ${date}\n` +
+                `📦 *Paket Layanan:* ${packageVal} (${priceVal})\n` +
+                `📝 *Catatan/Konsep:* ${notes}\n\n` +
+                `Mohon informasi ketersediaan slot dan klaim promo peluncuran. Terima kasih!`;
+
+            // Display in modal summary
+            const summaryBox = document.getElementById('modal-summary-box');
+            summaryBox.innerHTML = `
+                <p><strong>Nama:</strong> ${name}</p>
+                <p><strong>Instansi:</strong> ${instansi}</p>
+                <p><strong>Tanggal:</strong> ${date}</p>
+                <p><strong>Paket:</strong> ${packageVal}</p>
+                <p class="text-limeaccent font-bold mt-1"><strong>Estimasi:</strong> ${priceVal}</p>
+            `;
+
+            document.getElementById('order-modal').classList.remove('hidden');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('order-modal').classList.add('hidden');
+        }
+
+        function sendToWhatsApp() {
+            const encodedMsg = encodeURIComponent(generatedWAMessage);
+            window.open(`https://wa.me/${whatsappNumber}?text=${encodedMsg}`, '_blank');
+        }
+
+        function copyOrderMessage() {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = generatedWAMessage;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            alert('Teks pemesanan telah disalin ke clipboard!');
+        }
+
+        // 8. FAQ Accordion Toggle
+        function toggleFaq(buttonElem) {
+            const content = buttonElem.nextElementSibling;
+            const icon = buttonElem.querySelector('i');
+
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+    </script>
+</body>
+</html>
