@@ -59,7 +59,6 @@
             >Creative Gen-Z</span
           >
         </a>
-    
 
         <!-- Desktop Menu -->
         <nav
@@ -1034,9 +1033,7 @@
                 >
                   Sesi Wisuda Keluarga
                 </h4>
-                <p class="text-xs text-gray-300 mt-1">
-                  Foto Grup & Video BTS
-                </p>
+                <p class="text-xs text-gray-300 mt-1">Foto Grup & Video BTS</p>
               </div>
             </div>
           </div>
@@ -1116,6 +1113,95 @@
               </div>
             </div>
           </div>
+
+          <!-- Portfolio Item 7: TikTok Video Promosi UMKM -->
+          <button
+            type="button"
+            class="port-item glass-card block w-full text-left rounded-2xl overflow-hidden group border-white/10 hover:border-limeaccent/50 transition-all duration-300"
+            data-cat="umkm"
+            onclick="
+              openTikTokPortfolioModal(
+                'Video Promosi UMKM',
+                'Konten UMKM',
+                '7663049677406850325',
+                'Video promosi UMKM CreaZ yang dipublikasikan di TikTok.',
+              )
+            "
+            aria-label="Putar video promosi UMKM di popup"
+          >
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="images/logo.jpeg"
+                alt="Logo Malang Meatballs, UMKM yang dipromosikan"
+                class="w-full h-full bg-white object-contain group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-darkbg/90 via-transparent to-transparent"
+              ></div>
+              <span
+                class="absolute top-4 left-4 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full"
+                >Video TikTok</span
+              >
+              <span
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-limeaccent text-darkbg flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform"
+                aria-hidden="true"
+              >
+                <i class="fa-solid fa-play ml-1"></i>
+              </span>
+              <div class="absolute bottom-4 left-4 right-4">
+                <h4
+                  class="font-display font-bold text-lg text-white group-hover:text-limeaccent transition-colors"
+                >
+                  Video Promosi Kampoeng semarang
+                </h4>
+                <p class="text-xs text-gray-300 mt-1">Tonton video di TikTok</p>
+              </div>
+            </div>
+          </button>
+          <!-- Portfolio Item 8: TikTok Content -->
+          <button
+            type="button"
+            class="port-item glass-card block w-full text-left rounded-2xl overflow-hidden group border-white/10 hover:border-limeaccent/50 transition-all duration-300"
+            data-cat="umkm"
+            onclick="
+              openTikTokPortfolioModal(
+                'Video TikTok CreaZ',
+                'Video TikTok',
+                '7660381953002065173',
+                'Video konten CreaZ yang dipublikasikan di TikTok.',
+              )
+            "
+            aria-label="Putar video konten CreaZ di popup"
+          >
+            <div class="relative h-64 overflow-hidden bg-darkbg">
+              <img
+                src="images/logo.jpeg"
+                alt="Logo CreaZ"
+                class="w-full h-full bg-white object-contain group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-darkbg/90 via-transparent to-transparent"
+              ></div>
+              <span
+                class="absolute top-4 left-4 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full"
+                >Video TikTok</span
+              >
+              <span
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-limeaccent text-darkbg flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform"
+                aria-hidden="true"
+              >
+                <i class="fa-solid fa-play ml-1"></i>
+              </span>
+              <div class="absolute bottom-4 left-4 right-4">
+                <h4
+                  class="font-display font-bold text-lg text-white group-hover:text-limeaccent transition-colors"
+                >
+                  Video TikTok Pinus Kembang
+                </h4>
+                <p class="text-xs text-gray-300 mt-1">Putar video di popup</p>
+              </div>
+            </div>
+          </button>
         </div>
       </div>
     </section>
@@ -1826,16 +1912,36 @@
         >
           <i class="fa-solid fa-xmark text-lg"></i>
         </button>
-        <div class="h-64 sm:h-80 w-full relative">
-          <img
-            id="modal-img"
+        <div class="h-64 sm:h-80 w-full relative flex justify-center bg-darkbg">
+          <div id="modal-image-wrapper" class="absolute inset-0">
+            <img
+              id="modal-img"
+              src=""
+              alt=""
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-darkcard via-transparent to-transparent"
+            ></div>
+          </div>
+          <iframe
+            id="modal-video"
+            class="hidden h-full aspect-[9/16] max-w-full border-0"
             src=""
-            alt=""
-            class="w-full h-full object-cover"
-          />
-          <div
-            class="absolute inset-0 bg-gradient-to-t from-darkcard via-transparent to-transparent"
-          ></div>
+            title="Video promosi UMKM di TikTok"
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+              web-share;
+            "
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
         </div>
         <div class="p-6 sm:p-8 space-y-3 bg-darkcard">
           <span

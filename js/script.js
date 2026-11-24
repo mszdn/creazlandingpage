@@ -99,6 +99,12 @@ function updatePriceEstimate() {
 
 // 6. Portfolio Modal Functions
 function openPortfolioModal(title, category, imgUrl, description) {
+  const imageWrapper = document.getElementById("modal-image-wrapper");
+  const video = document.getElementById("modal-video");
+  video.src = "";
+  video.classList.add("hidden");
+  imageWrapper.classList.remove("hidden");
+
   document.getElementById("modal-title").textContent = title;
   document.getElementById("modal-category").textContent = category;
   document.getElementById("modal-img").src = imgUrl;
@@ -108,8 +114,26 @@ function openPortfolioModal(title, category, imgUrl, description) {
   modal.classList.remove("hidden");
 }
 
+function openTikTokPortfolioModal(title, category, videoId, description) {
+  const imageWrapper = document.getElementById("modal-image-wrapper");
+  const video = document.getElementById("modal-video");
+  imageWrapper.classList.add("hidden");
+  video.classList.remove("hidden");
+  video.src = `https://www.tiktok.com/player/v1/${videoId}?controls=1&description=0&autoplay=1&muted=1`;
+
+  document.getElementById("modal-title").textContent = title;
+  document.getElementById("modal-category").textContent = category;
+  document.getElementById("modal-desc").textContent = description;
+
+  document.getElementById("portfolio-modal").classList.remove("hidden");
+}
+
 function closePortfolioModal() {
   document.getElementById("portfolio-modal").classList.add("hidden");
+  const video = document.getElementById("modal-video");
+  video.src = "";
+  video.classList.add("hidden");
+  document.getElementById("modal-image-wrapper").classList.remove("hidden");
 }
 
 // 7. Form Handler & Submit Modal
