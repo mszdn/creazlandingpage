@@ -425,8 +425,8 @@
             Investasi Terbaik Untuk Kenangan & Branding Anda
           </h2>
           <p class="text-gray-400 text-base">
-            Pilih paket layanan dokumentasi acara atau retainer media sosial
-            sesuai kebutuhan Anda.
+            Pilih paket dokumentasi acara, desain grafis, atau retainer media
+            sosial sesuai kebutuhan Anda.
           </p>
 
           <!-- Filter Category Buttons -->
@@ -458,10 +458,16 @@
             >
               Digital Marketing UMKM
             </button>
+            <button
+              class="pricing-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all glass-card text-gray-300 hover:text-white hover:border-limeaccent/50"
+              data-category="desain"
+            >
+              Desain Grafis
+            </button>
           </div>
         </div>
 
-        <!-- Pricing Grid (5 Cards) -->
+        <!-- Pricing Grid (6 Cards) -->
         <div
           class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch pt-4"
         >
@@ -816,6 +822,79 @@
               onclick="
                 selectPackage('Paket Retainer Medsos UMKM', '750000/bulan')
               "
+              class="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white glass-card hover:bg-limeaccent hover:text-darkbg transition-all duration-300 border-white/10"
+            >
+              Pesan Paket Ini
+            </button>
+          </div>
+
+          <!-- Card 6: Desain Grafis -->
+          <div
+            class="pricing-card glass-card p-8 rounded-3xl border-white/10 flex flex-col justify-between relative group hover:border-limeaccent/40 transition-all"
+            data-category="desain"
+          >
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span
+                  class="text-xs font-bold tracking-wider text-limeaccent uppercase bg-limeaccent/10 px-3 py-1 rounded-full"
+                  >Desain Grafis</span
+                >
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-2">
+                Desain Grafis
+              </h3>
+              <p class="text-xs text-gray-400 mb-6">
+                Desain visual untuk berbagai kebutuhan promosi dan branding.
+                Harga menyesuaikan jenis serta kompleksitas desain.
+              </p>
+
+              <div class="mb-6 pb-6 border-b border-white/10">
+                <span class="text-xs text-gray-400 block mb-1"
+                  >Kisaran Harga</span
+                >
+                <div class="flex items-baseline gap-1">
+                  <span class="text-sm font-semibold text-limeaccent">Rp</span>
+                  <span class="font-display text-3xl font-extrabold text-white"
+                    >100.000</span
+                  >
+                  <span class="text-xs text-gray-400"> - 400rb</span>
+                </div>
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-gray-300 mb-8">
+                <li class="flex items-center gap-3">
+                  <i
+                    class="fa-solid fa-circle-check text-limeaccent text-base"
+                  ></i>
+                  <span
+                    >Poster,logo, feed media sosial, banner, dan brosur</span
+                  >
+                </li>
+                <li class="flex items-center gap-3">
+                  <i
+                    class="fa-solid fa-circle-check text-limeaccent text-base"
+                  ></i>
+                  <span>Konsep visual disesuaikan kebutuhan brand</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <i
+                    class="fa-solid fa-circle-check text-limeaccent text-base"
+                  ></i>
+                  <span
+                    >File akhir siap digunakan untuk digital atau cetak</span
+                  >
+                </li>
+                <li class="flex items-center gap-3">
+                  <i
+                    class="fa-solid fa-circle-check text-limeaccent text-base"
+                  ></i>
+                  <span>Jenis desain dan kompleksitas menentukan harga</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              onclick="selectPackage('Paket Desain Grafis', '100000 - 400000')"
               class="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white glass-card hover:bg-limeaccent hover:text-darkbg transition-all duration-300 border-white/10"
             >
               Pesan Paket Ini
@@ -1522,6 +1601,12 @@
                 >
                   Retainer Media Sosial UMKM (Mulai Rp 750rb/bln)
                 </option>
+                <option
+                  value="Paket Desain Grafis"
+                  data-price="Rp 100.000 - Rp 400.000"
+                >
+                  Desain Grafis (Rp 100rb - 400rb)
+                </option>
               </select>
             </div>
 
@@ -1710,21 +1795,21 @@
             </p>
             <div class="flex items-center gap-4 pt-2">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/creaz_agency?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw=="
                 target="_blank"
                 class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-gray-300 hover:text-limeaccent hover:border-limeaccent/50 transition-colors"
               >
                 <i class="fa-brands fa-instagram text-lg"></i>
               </a>
               <a
-                href="https://tiktok.com"
+                href="https://www.tiktok.com/@hdwijayanto"
                 target="_blank"
                 class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-gray-300 hover:text-limeaccent hover:border-limeaccent/50 transition-colors"
               >
                 <i class="fa-brands fa-tiktok text-lg"></i>
               </a>
               <a
-                href="https://wa.me/6281234567890"
+                href="https://wa.me/6281567939441"
                 target="_blank"
                 class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-gray-300 hover:text-limeaccent hover:border-limeaccent/50 transition-colors"
               >
@@ -1802,10 +1887,7 @@
           class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500"
         >
           <p>&copy; 2026 CreaZ (Creative Gen-Z) UNNES. All rights reserved.</p>
-          <p>
-            Designed with <i class="fa-solid fa-heart text-limeaccent"></i> by
-            Kelompok 2 Rombel 2 PTIK UNNES
-          </p>
+          <p>Designed with by Kelompok 2 Rombel 2 PTIK UNNES</p>
         </div>
       </div>
     </footer>

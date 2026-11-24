@@ -1,6 +1,6 @@
 // Global variables for form state & generated message
 let generatedWAMessage = "";
-let whatsappNumber = "6281234567890"; // Nombor WA Resmi CreaZ
+let whatsappNumber = "6281567939441"; // Nombor WA Resmi CreaZ
 
 // 1. Mobile Menu Toggle
 const mobileMenuBtn = document.getElementById("mobile-menu-btn");
@@ -157,10 +157,7 @@ function closeOrderModal() {
 
 function sendToWhatsApp() {
   const encodedMsg = encodeURIComponent(generatedWAMessage);
-  window.open(
-    `https://wa.me/${whatsappNumber}?text=${encodedMsg}`,
-    "_blank",
-  );
+  window.open(`https://wa.me/${whatsappNumber}?text=${encodedMsg}`, "_blank");
 }
 
 function copyOrderMessage() {
