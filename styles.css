@@ -1,0 +1,401 @@
+body {
+  background-color: #fff7fa;
+  color: #241b2a;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  overflow-x: hidden;
+}
+.font-display {
+  font-family: "Space Grotesk", sans-serif;
+}
+.glass-card {
+  background: rgba(42, 30, 46, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(249, 168, 212, 0.16);
+}
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-card-hover:hover {
+  transform: translateY(-5px);
+  border-color: rgba(236, 72, 153, 0.48);
+  box-shadow: 0 10px 30px -10px rgba(236, 72, 153, 0.17);
+}
+.text-gradient-lime {
+  background: linear-gradient(135deg, #ec4899 0%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.text-gradient-purple {
+  background: linear-gradient(135deg, #f9a8d4 0%, #fdba74 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.glow-lime {
+  box-shadow: 0 0 25px rgba(236, 72, 153, 0.2);
+}
+.glow-purple {
+  box-shadow: 0 0 25px rgba(249, 115, 22, 0.2);
+}
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1f1722;
+}
+::-webkit-scrollbar-thumb {
+  background: #4b3545;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ec4899;
+}
+
+/* CREAZ VIBRANT CREATIVE POP: color-only section theme overrides. */
+:root {
+  --creaz-plum: #1f1722;
+  --creaz-plum-card: #2a1e2e;
+  --creaz-pink: #be185d;
+  --creaz-orange: #c2410c;
+  --creaz-soft-pink: #fff7fa;
+  --creaz-warm-white: #fffdf8;
+  --creaz-soft-peach: #fff1eb;
+  --creaz-text: #241b2a;
+  --creaz-muted: #655b67;
+}
+/* Dark visual anchors: navbar, hero, portfolio and footer. */
+#navbar,
+body > section:first-of-type,
+#portofolio,
+footer {
+  background-color: #1f1722 !important;
+  color: #ffffff !important;
+}
+#navbar {
+  border-color: rgba(249, 168, 212, 0.16) !important;
+}
+body > section:first-of-type .text-gray-400,
+#portofolio .text-gray-400,
+#portofolio .text-gray-300,
+footer .text-gray-400,
+footer .text-gray-500,
+#navbar .text-gray-300,
+#navbar .text-gray-400 {
+  color: #d8cfe0 !important;
+}
+body > section:first-of-type .text-limeaccent,
+#portofolio .text-limeaccent,
+#navbar .text-limeaccent,
+footer .text-limeaccent {
+  color: #f9a8d4 !important;
+}
+body > section:first-of-type .text-indigolight,
+#portofolio .text-indigolight {
+  color: #fdba74 !important;
+}
+#portofolio .glass-card,
+#navbar .glass-card,
+footer .glass-card,
+#portfolio-modal .glass-card,
+#order-modal .glass-card {
+  background: rgba(42, 30, 46, 0.88) !important;
+  border-color: rgba(249, 168, 212, 0.19) !important;
+}
+/* Bright editorial sections: only color properties change. */
+#tentang {
+  background-color: #fff7fa !important;
+}
+#layanan {
+  background-color: #fffdf8 !important;
+}
+#alur-kerja {
+  background-color: #fff7fa !important;
+}
+#tim {
+  background-color: #fff1eb !important;
+}
+#pemesanan {
+  background-color: #fffdf8 !important;
+}
+section:has(#faq-accordion) {
+  background-color: #fff7fa !important;
+}
+:is(
+  #tentang,
+  #layanan,
+  #alur-kerja,
+  #tim,
+  #pemesanan,
+  section:has(#faq-accordion)
+) {
+  color: #241b2a !important;
+  border-color: #f2d6df !important;
+}
+:is(
+    #tentang,
+    #layanan,
+    #alur-kerja,
+    #tim,
+    #pemesanan,
+    section:has(#faq-accordion)
+  )
+  .glass-card {
+  background: rgba(255, 253, 251, 0.96) !important;
+  border-color: #eed9df !important;
+}
+:is(
+    #tentang,
+    #layanan,
+    #alur-kerja,
+    #tim,
+    #pemesanan,
+    section:has(#faq-accordion)
+  )
+  :is(.text-white, .text-gray-200) {
+  color: #241b2a !important;
+}
+:is(
+    #tentang,
+    #layanan,
+    #alur-kerja,
+    #tim,
+    #pemesanan,
+    section:has(#faq-accordion)
+  )
+  :is(.text-gray-300, .text-gray-400, .text-gray-500) {
+  color: #655b67 !important;
+}
+:is(
+    #tentang,
+    #layanan,
+    #alur-kerja,
+    #tim,
+    #pemesanan,
+    section:has(#faq-accordion)
+  )
+  .text-limeaccent {
+  color: #be185d !important;
+}
+:is(
+    #tentang,
+    #layanan,
+    #alur-kerja,
+    #tim,
+    #pemesanan,
+    section:has(#faq-accordion)
+  )
+  .text-indigolight {
+  color: #b45309 !important;
+}
+:is(
+    #tentang,
+    #layanan,
+    #alur-kerja,
+    #tim,
+    #pemesanan,
+    section:has(#faq-accordion)
+  )
+  .text-emerald-400,
+:is(
+    #tentang,
+    #layanan,
+    #alur-kerja,
+    #tim,
+    #pemesanan,
+    section:has(#faq-accordion)
+  )
+  .text-purple-400 {
+  color: #c2410c !important;
+}
+:is(
+    #tentang,
+    #layanan,
+    #alur-kerja,
+    #tim,
+    #pemesanan,
+    section:has(#faq-accordion)
+  )
+  .border-white\/10,
+:is(
+    #tentang,
+    #layanan,
+    #alur-kerja,
+    #tim,
+    #pemesanan,
+    section:has(#faq-accordion)
+  )
+  .border-white\/5 {
+  border-color: #eed9df !important;
+}
+/* Accented UI elements: preserve white text on saturated fills. */
+:is(
+  .bg-limeaccent,
+  .bg-indigopurple,
+  .bg-emerald-500,
+  .bg-purple-500,
+  .bg-emerald-400
+) {
+  color: #ffffff !important;
+}
+.pricing-card .bg-limeaccent,
+.pricing-card .bg-indigopurple,
+.pricing-card .bg-gradient-to-r,
+.pricing-card .bg-gradient-to-b {
+  color: #ffffff !important;
+}
+#pricing-filter .pricing-btn.active,
+#portfolio-filter .port-btn.active {
+  background-color: #be185d !important;
+  color: #ffffff !important;
+  border-color: #be185d !important;
+}
+#pricing-filter .pricing-btn:not(.active),
+#portfolio-filter .port-btn:not(.active) {
+  background-color: #fff9f8 !important;
+  color: #241b2a !important;
+  border-color: #eed9df !important;
+}
+#portfolio-filter .port-btn:not(.active) {
+  background-color: #352635 !important;
+  color: #f5e7ee !important;
+  border-color: #6b4a63 !important;
+}
+#pricing-filter .pricing-btn:not(.active):hover,
+#portfolio-filter .port-btn:not(.active):hover {
+  border-color: #ec4899 !important;
+  color: #be185d !important;
+}
+#portfolio-filter .port-btn:not(.active):hover {
+  color: #f9a8d4 !important;
+}
+/* Price cards and custom badges: soften the accent backgrounds. */
+#layanan .pricing-card {
+  background: #fffdfb !important;
+  border-color: #eed9df !important;
+}
+#layanan .pricing-card.glow-lime {
+  border-color: #ec4899 !important;
+}
+#layanan .pricing-card.glow-purple {
+  border-color: #f97316 !important;
+}
+#layanan .pricing-card .text-white {
+  color: #241b2a !important;
+}
+#layanan .pricing-card button,
+#layanan .pricing-card .bg-gradient-to-r {
+  color: #ffffff !important;
+}
+#layanan .pricing-card button {
+  background-color: #be185d !important;
+  border-color: #be185d !important;
+}
+#layanan .pricing-card button:hover {
+  background-color: #9d174d !important;
+  color: #ffffff !important;
+}
+#layanan .pricing-card:nth-child(4) button {
+  background-color: #c2410c !important;
+}
+#layanan .pricing-card:nth-child(4) button:hover {
+  background-color: #9a3412 !important;
+}
+#layanan .pricing-card .bg-gradient-to-r {
+  background-image: linear-gradient(90deg, #ec4899, #f97316) !important;
+}
+/* Form: clear neutral fields, accessible accent on focus. */
+#pemesanan #order-form :is(input, select, textarea) {
+  background-color: #fff9f8 !important;
+  color: #241b2a !important;
+  border-color: #e8cbd5 !important;
+}
+#pemesanan #order-form :is(input, select, textarea)::placeholder {
+  color: #776b75 !important;
+}
+#pemesanan #order-form :is(input, select, textarea):focus {
+  border-color: #be185d !important;
+}
+#pemesanan #order-form button[type="submit"] {
+  background-color: #c2410c !important;
+  color: #ffffff !important;
+}
+#pemesanan #order-form button[type="submit"]:hover {
+  background-color: #9a3412 !important;
+}
+#pemesanan #price-display-box {
+  background-color: #fff1eb !important;
+  border-color: #fdba74 !important;
+}
+/* Both modals remain dark, including their descriptions and buttons. */
+#portfolio-modal,
+#order-modal {
+  background-color: rgba(31, 23, 34, 0.88) !important;
+}
+#portfolio-modal .bg-darkcard,
+#order-modal .bg-darkbg\/90 {
+  background-color: #2a1e2e !important;
+}
+#portfolio-modal .text-gray-300,
+#order-modal .text-gray-300,
+#order-modal .text-gray-400 {
+  color: #d8cfe0 !important;
+}
+#portfolio-modal .bg-limeaccent,
+#order-modal .bg-limeaccent {
+  background-color: #be185d !important;
+  color: #ffffff !important;
+}
+#order-modal #modal-summary-box {
+  background-color: #211821 !important;
+  border-color: #65475f !important;
+}
+#order-modal #modal-summary-box .text-limeaccent {
+  color: #f9a8d4 !important;
+}
+/* CTA text, links, borders, gradients and hover colors across dark areas. */
+#navbar a.bg-limeaccent,
+body > section:first-of-type a.bg-limeaccent,
+#portfolio-modal a.bg-limeaccent,
+#order-modal button.bg-limeaccent {
+  background-color: #c2410c !important;
+  color: #ffffff !important;
+}
+#navbar a.bg-limeaccent:hover,
+body > section:first-of-type a.bg-limeaccent:hover,
+#portfolio-modal a.bg-limeaccent:hover,
+#order-modal button.bg-limeaccent:hover {
+  background-color: #9a3412 !important;
+  color: #ffffff !important;
+}
+#navbar a:hover,
+footer a:hover {
+  color: #f9a8d4 !important;
+}
+#navbar a.bg-limeaccent:hover {
+  color: #ffffff !important;
+}
+.glass-card-hover:hover {
+  border-color: rgba(236, 72, 153, 0.55) !important;
+}
+.text-gradient-lime {
+  background-image: linear-gradient(
+    135deg,
+    #ec4899 0%,
+    #f97316 100%
+  ) !important;
+}
+.text-gradient-purple {
+  background-image: linear-gradient(
+    135deg,
+    #f9a8d4 0%,
+    #fdba74 100%
+  ) !important;
+}
+/* Restore a gentle pink-orange glow rather than the original neon colors. */
+.glow-lime {
+  box-shadow: 0 0 25px rgba(236, 72, 153, 0.2) !important;
+}
+.glow-purple {
+  box-shadow: 0 0 25px rgba(249, 115, 22, 0.18) !important;
+}
