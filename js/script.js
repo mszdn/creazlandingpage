@@ -10,7 +10,7 @@ const mobileLinks = document.querySelectorAll(".mobile-link");
 mobileMenuBtn.addEventListener("click", () => {
   mobileMenu.classList.toggle("hidden");
 });
-
+openPortfolioModal
 mobileLinks.forEach((link) => {
   link.addEventListener("click", () => {
     mobileMenu.classList.add("hidden");
